@@ -18,17 +18,39 @@ export async function POST(request: Request) {
     }
 
     // Call Groq's chat completions endpoint
-    const response = await groq.chat.completions.create({
+    const completion = await groq.chat.completions.create({
       model: "groq/compound-mini", // A fast, high-performance free model
       messages: [
         { role: "system", content: "You are a helpful assistant." },
         ...mess
       ],
+      stream: true,
     });
 
+    const encoder = new TextEncoder();
+
+    const stream = new ReadableStream({
+      async start(controller){
+
+       try {
+         for await (const chunk of completion) {
+           const content = chunk.choices[0]?.delta.content || "";
+           controller.enqueue(encoder.encode(content));
+         }
+
+         controller.close();
+       } catch (error) {
+        controller.error(error);
+       }
+      }
+     
+    })
     // Extract the message text exactly like OpenAI did
-    const aiMessage = response.choices[0]?.message?.content || "";
-    return NextResponse.json({ text: aiMessage });
+    return new Response(stream,{
+      headers:{
+        "Content-Type": "text/plain; charset=utf8",
+      }
+    })
   } catch (error: any) {
     console.error("Groq API Error:", error);
     return NextResponse.json(
