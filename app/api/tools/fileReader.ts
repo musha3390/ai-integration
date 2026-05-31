@@ -1,21 +1,33 @@
-import fs from 'fs/promises'
-import path from 'path';
+import fs from "fs/promises";
+import path from "path";
 
-export async function fileReader(fileName: string){
-
- const FilePath = await getFilePath(process.cwd(),fileName)
- if(FilePath)
- {
+export async function fileReader(fileName: string) {
+  const FilePath = await getFilePath(process.cwd(), fileName);
+  if (FilePath) {
     const fileContent = await fs.readFile(FilePath, "utf8");
     return fileContent;
- }
- return "file not found";
+  }
+  return "file not found";
 }
+
+// export async function fileWrite(fileName: string){
+//   const filePath= await fs.writeFile()
+// }
+
+console.log("package.json: ", await fileReader("package.json"));
 
 async function getFilePath(dir: string, file: string): Promise<string | null> {
   const files = await fs.readdir(dir, { withFileTypes: true });
 
   for (const f of files) {
+    if (
+      (f.isDirectory() && f.name === "node_modules") ||
+      (f.isDirectory() && f.name === ".next") ||
+      (f.isDirectory() && f.name === "dist") ||
+      (f.isDirectory() && f.name === "build")
+    )
+      continue;
+
     const fullPath = path.join(dir, f.name);
 
     if (f.isDirectory()) {
