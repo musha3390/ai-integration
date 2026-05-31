@@ -78,7 +78,7 @@ for fileReader
 <tool_call>
 {
   "tool":"fileReader",
-  "args": fileName
+  "args": "fileName"
 }
 </tool_call>
 
@@ -87,6 +87,19 @@ for fileReader
 5. Do not mix normal text with tool calls.
 
 6. If no tool is required answer normally.
+
+7. Format your answers using markdown.
+
+Use:
+- Headings
+- Bullet lists
+- Tables when useful
+- Code blocks for code
+- Short paragraphs
+- Clear sections
+- numbered lists
+
+Keep responses well structured.
 `;
 
 /*
