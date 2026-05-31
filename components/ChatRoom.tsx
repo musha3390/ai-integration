@@ -76,7 +76,7 @@ const ChatRoom = () => {
   };
 
   return (
-    <main className="p-8 bg-gray-600 w-full max-w-4xl mx-auto bg-gray-600 flex flex-col gap-4">
+    <main className="p-8 w-full max-w-4xl mx-auto bg-gray-600 flex flex-col gap-4">
       <h1 className="text-2xl bg-gray-200 p-5 font-bold">
         Next.js OpenAI Integration
       </h1>
