@@ -10,9 +10,17 @@ export async function fileReader(fileName: string) {
   return "file not found";
 }
 
-// export async function fileWrite(fileName: string){
-//   const filePath= await fs.writeFile()
-// }
+export async function fileWriter({fileName, data}:{fileName:string,data:string}){
+  const filePath= await getFilePath(process.cwd(),fileName);
+
+  if(filePath){
+    await fs.writeFile(fileName, data);
+
+    return "File written successfully!";
+  }
+
+  return "file not found";
+}
 
 console.log("package.json: ", await fileReader("package.json"));
 
